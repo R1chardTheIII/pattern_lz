@@ -23,12 +23,11 @@ class Context:
         self._strategy = strategy
 
     async def run(self, data: str) -> str:
-        # Делегирует выполнение задачи текущей стратегии
         return await self._strategy.execute(data)
 #-------------------------------------------------------------------------------------
 async def main():
     ctx = Context(StrategyA())
-    print(await ctx.run("hello"))  # Работает первый алгоритм
+    print(await ctx.run("hello"))  
 
     ctx.set_strategy(StrategyB())
-    print(await ctx.run("hello"))  # Работает второй алгоритм
+    print(await ctx.run("hello"))  
